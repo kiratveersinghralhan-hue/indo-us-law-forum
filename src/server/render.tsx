@@ -66,6 +66,7 @@ export async function renderPublic(
     title = 'India-US Cross Border Law',
     description = defaultDescription;
   let imagePath: string | undefined;
+  let articleMeta: { title: string; summary: string; author?: string; slug: string } | undefined;
   const categories = await provider.listCategories();
   seed.categories = categories;
   if (path === '/') {
@@ -80,9 +81,17 @@ export async function renderPublic(
       cases,
       team: team.map(image),
     };
+  } else if (path === '/about') {
+    title = 'About Us & Our Vision';
   } else if (path === '/team') {
     seed.team = (await provider.listTeam()).map(image);
-    title = 'Team';
+    title = 'Core Team';
+  } else if (path === '/contact') {
+    title = 'Contact';
+  } else if (path === '/privacy') {
+    title = 'Privacy Policy';
+  } else if (path === '/terms') {
+    title = 'Terms of Use';
   } else if (path === '/articles') {
     const category = url.searchParams.get('category') ?? '',
       search = url.searchParams.get('q') ?? '';
@@ -115,6 +124,12 @@ export async function renderPublic(
       title = article.title;
       description = article.summary;
       imagePath = image(article).coverUrl;
+      articleMeta = {
+        title: article.title,
+        summary: article.summary,
+        author: article.sampleAuthor,
+        slug: article.slug,
+      };
     }
   } else if (path.startsWith('/cases/')) {
     const slug = decodeURIComponent(path.slice('/cases/'.length));
@@ -131,6 +146,37 @@ export async function renderPublic(
   else {
     status = 404;
     title = 'Page not found';
+  }
+  const jsonLd: Record<string, unknown>[] = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: `${brand.name} — ${brand.descriptor}`,
+      url: url.origin,
+      email: brand.contactEmail,
+      logo: new URL(brand.logoOg, url.origin).href,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${url.origin}/` },
+        ...(path !== '/'
+          ? [{ '@type': 'ListItem', position: 2, name: title, item: `${url.origin}${path}` }]
+          : []),
+      ],
+    },
+  ];
+  if (articleMeta) {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: articleMeta.title,
+      description: articleMeta.summary,
+      url: `${url.origin}/articles/${encodeURIComponent(articleMeta.slug)}`,
+      author: articleMeta.author ? { '@type': 'Person', name: articleMeta.author } : undefined,
+      publisher: { '@type': 'Organization', name: brand.name },
+    });
   }
   const renderEnvironment = {
     ...environment,
@@ -154,15 +200,18 @@ export async function renderPublic(
     title: `${title} · ${brand.name}`,
     description,
     imagePath,
+    jsonLd,
   };
 }
 
 export async function sitemap(environment: WebsiteEnvironment, origin: string) {
   const entries: { path: string; updated?: string }[] = [
     '/',
+    '/about',
     '/articles',
     '/cases',
     '/team',
+    '/contact',
   ].map((path) => ({ path }));
   const client = environment.backend?.client;
   if (client) {

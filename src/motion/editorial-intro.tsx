@@ -64,15 +64,23 @@ function EditorialIntro() {
       role="region"
       aria-label="Editorial intro"
     >
-      <div className="intro-edition" aria-hidden="true">
-        <span className="intro-stele" />
-        <span className="intro-fine-line" />
-        <p className="eyebrow">{brand.descriptor}</p>
-        <div className="intro-type-mask">
-          <p className="intro-identity">{brand.name}</p>
+      <div className="intro-doorway">
+        <div className="intro-edition" aria-hidden="true">
+          <img
+            src={brand.logoWebp}
+            alt=""
+            className="intro-logo"
+            width={112}
+            height={112}
+          />
+          <span className="intro-fine-line" />
+          <p className="eyebrow">{brand.descriptor}</p>
+          <div className="intro-type-mask">
+            <p className="intro-identity">{brand.name}</p>
+          </div>
+          <p className="intro-caption">Research · Disputes · Transactions</p>
+          <span className="intro-fine-line" />
         </div>
-        <p className="intro-caption">Research · Writing · Perspective</p>
-        <span className="intro-fine-line" />
       </div>
       <button type="button" className="intro-skip" onClick={finish}>
         Skip intro <span aria-hidden="true">→</span>

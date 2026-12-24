@@ -25,12 +25,11 @@ describe('public reading and repository boundary', () => {
     expect((await mockProvider.listArticles())[0].title).not.toBe('Mutated');
     expect(await mockProvider.getArticle('unknown')).toBeNull();
     expect(await mockProvider.getCase('unknown')).toBeNull();
-    expect(
-      (await mockProvider.listTeam()).every(
-        (profile) =>
-          profile.artwork === 'avatar' &&
-          profile.label.startsWith('Sample profile'),
-      ),
-    ).toBe(true);
+    expect((await mockProvider.listTeam()).map((profile) => profile.label)).toEqual([
+      'Dilraj Dhillon',
+      'Saheyba Rai',
+      'Arnab Chakraborty',
+      'Shaona Kundu',
+    ]);
   });
 });

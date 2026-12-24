@@ -174,6 +174,10 @@ export function AdminLayout() {
                   ['authors', 'Authors'],
                 ]
               : []),
+            ['media', 'Media Library'],
+            ['pages', 'Pages & SEO'],
+            ['staff', 'Staff Roles'],
+            ['audit-logs', 'Audit Logs'],
           ].map(([section, label]) => (
             <NavLink key={section} to={adminPath(section)} end={section === ''}>
               {label}

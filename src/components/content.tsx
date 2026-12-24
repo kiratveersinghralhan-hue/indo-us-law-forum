@@ -68,8 +68,18 @@ export function TeamCard({
   profile: import('../data/types').TeamProfile;
   compact?: boolean;
 }) {
+  const paragraphs = profile.description.split(/\n\s*\n/).filter(Boolean);
+  const isConfirmedCore = [
+    'dilraj-dhillon',
+    'saheyba-rai',
+    'arnab-chakraborty',
+    'shaona-kundu',
+  ].includes(profile.id);
+  const showSampleBadge = profile.fictional !== false && !isConfirmedCore;
   return (
-    <article className={`team-card ${compact ? 'is-compact' : ''}`}>
+    <article
+      className={`team-card ${compact ? 'is-compact' : ''} ${!showSampleBadge ? 'is-core' : ''}`}
+    >
       <EditorialArtwork
         artwork={profile.artwork}
         asset={profile}
@@ -78,8 +88,10 @@ export function TeamCard({
       <div className="team-card-copy">
         <p className="eyebrow">{profile.role}</p>
         <h2>{profile.label}</h2>
-        <p>{profile.description}</p>
-        {profile.fictional !== false && (
+        {paragraphs.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+        {showSampleBadge && (
           <span className="sample-tag">Sample profile / Identity pending</span>
         )}
         {profile.links

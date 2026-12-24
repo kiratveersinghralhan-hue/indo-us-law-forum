@@ -1,38 +1,39 @@
 import { useDemoEnvironment } from '../admin/context';
 import { useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { useContentProvider } from '../data/provider-context';
 import { useResource } from '../hooks/use-resource';
 import { TeamCard } from '../components/content';
 import { sampleTeam } from '../data/mock-data';
 import { brand } from '../config/brand';
+import { paths } from '../config/navigation';
 import { siteCopy } from '../config/site-copy';
 import {
-  ErrorState,
-  EmptyState,
-  LoadingState,
   PageIntro,
   PageShell,
   SampleNotice,
+  TextLink,
 } from '../components/ui';
 
 export function TeamPage() {
   const env = useDemoEnvironment();
   const provider = useContentProvider();
   const load = useCallback(() => provider.listTeam(), [provider]);
-  const { state, retry } = useResource(load, 'team');
+  const { state } = useResource(load, 'team');
+  const members =
+    state.status === 'ready' && state.data.length > 0 ? state.data : sampleTeam;
+
   return (
     <PageShell>
-      <PageIntro eyebrow={siteCopy.team.eyebrow} title={siteCopy.team.title}>
-        <p>
-          {env.backend
-            ? 'Meet the editorial board and researchers of The Corridor. Profiles appear after names, roles, biographies and portraits are approved.'
-            : siteCopy.team.introduction}
-        </p>
+      <nav aria-label="Breadcrumb" className="breadcrumb container">
+        <Link to={paths.home}>Home</Link> <span aria-hidden="true">/</span>{' '}
+        <span aria-current="page">Team</span>
+      </nav>
+      <PageIntro eyebrow={siteCopy.team.eyebrow} title="Core Team">
+        <p>{siteCopy.team.introduction}</p>
       </PageIntro>
       <div className="container bottom-space">
-        <SampleNotice>
-          {env.backend ? undefined : siteCopy.team.note}
-        </SampleNotice>
+        <SampleNotice>{siteCopy.team.note}</SampleNotice>
 
         <section
           className="about-mandate-band"
@@ -42,7 +43,7 @@ export function TeamPage() {
           <div className="about-mandate-grid">
             <div className="about-mandate-identity">
               <img
-                src={brand.logo}
+                src={brand.logoWebp}
                 alt={`${brand.name} — ${brand.descriptor}`}
                 className="about-mandate-logo"
                 width={88}
@@ -60,56 +61,49 @@ export function TeamPage() {
             <div className="about-mandate-copy">
               <p className="about-mandate-lead">{siteCopy.about.lead}</p>
               <p>{siteCopy.about.body}</p>
-            </div>
-          </div>
-          <div className="about-pillars">
-            {siteCopy.about.pillars.map((pillar) => (
-              <div key={pillar.index} className="about-pillar">
-                <span className="about-pillar-index">{pillar.index}</span>
-                <strong>{pillar.title}</strong>
-                <p>{pillar.detail}</p>
+              <div style={{ marginTop: '1rem' }}>
+                <TextLink to={paths.about}>Read About Us & Our Vision</TextLink>
               </div>
-            ))}
+            </div>
           </div>
         </section>
 
         <div className="team-board-header" data-reveal>
           <div>
-            <p className="eyebrow">Editorial Board & Researchers</p>
-            <h2>People & biographies</h2>
+            <p className="eyebrow">Core Team</p>
+            <h2>Founding editors & research leads</h2>
           </div>
           <p>
-            {env.backend
-              ? 'Approved portraits and biographical writeups published via the editorial workspace.'
-              : 'Structured portrait and biography cards ready for direct replacement with final member photographs and writeups.'}
+            Listed in order: Dilraj Dhillon, Saheyba Rai, Arnab Chakraborty, and
+            Shaona Kundu.
           </p>
         </div>
 
-        {state.status === 'loading' && <LoadingState />}
-        {state.status === 'error' && <ErrorState onRetry={retry} />}
-        {state.status === 'ready' &&
-          (state.data.length ? (
-            <div className="team-grid" data-reveal>
-              {state.data.map((profile) => (
-                <TeamCard key={profile.id} profile={profile} />
-              ))}
-            </div>
-          ) : (
-            <>
-              <EmptyState
-                title="Team profiles are awaiting content."
-                description="Temporary placeholder cards are shown below for layout review only. No real client staff identities are represented until approved photographs and writeups are published."
-              />
-              <div className="team-grid" data-reveal>
-                {sampleTeam.map((profile) => (
-                  <TeamCard
-                    key={profile.id}
-                    profile={{ ...profile, fictional: true }}
-                  />
-                ))}
-              </div>
-            </>
+        <div className="team-grid" data-reveal>
+          {members.map((profile) => (
+            <TeamCard key={profile.id} profile={profile} />
           ))}
+        </div>
+
+        <section
+          className="corridor-page-section"
+          aria-labelledby="advisory-heading"
+          data-reveal
+          style={{ marginTop: '3.5rem' }}
+        >
+          <p className="eyebrow">Advisory Panel · Pending publication</p>
+          <h2 id="advisory-heading">Advisory Panel</h2>
+          <div className="state-panel">
+            <span className="sample-tag">Pending editorial publication</span>
+            <p>
+              An advisory panel of distinguished professors and practitioners
+              with experience of both the Indian and American legal systems
+              guides {brand.name}. Profiles are editable in{' '}
+              {env.backend ? 'the staff administration workspace (/admin/team)' : '/admin/team'}{' '}
+              and remain unpublished until confirmed.
+            </p>
+          </div>
+        </section>
       </div>
     </PageShell>
   );

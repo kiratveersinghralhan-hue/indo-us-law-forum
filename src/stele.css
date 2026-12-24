@@ -6,29 +6,35 @@
    ========================================================================== */
 
 :root {
-  --stele-950: #07162c;
-  --stele-900: #0b2144;
-  --stele-850: #102a52;
-  --stele-800: #163461;
-  --stele-700: #204478;
-  --stele-600: #2c5286;
-  --stele-sky: #9eb3cf;
-  --stele-black: #061224;
+  --corridor-navy: #091D40;
+  --corridor-brass-text: #8A6A2F;
+  --corridor-brass-accent: #C9A66B;
+  --corridor-bg: #FBFAF7;
+
+  --stele-950: #06132b;
+  --stele-900: var(--corridor-navy);
+  --stele-850: #0e2650;
+  --stele-800: #153263;
+  --stele-700: #1e4078;
+  --stele-600: #2a4e86;
+  --stele-sky: #b7c6dc;
+  --stele-black: #051024;
   --stele-white: #ffffff;
-  --stele-mist: #f6f8fb;
-  --stele-mist-2: #edf1f7;
-  --stele-rule: #d8e0ec;
-  --stele-rule-strong: #0b2144;
+  --stele-mist: var(--corridor-bg);
+  --stele-mist-2: #f1eee7;
+  --stele-rule: #dbd5c8;
+  --stele-rule-strong: var(--corridor-navy);
   --stele-text: #000000; /* confirmed requirement: black body text */
-  --stele-muted: #3e4b5e;
+  --stele-muted: #424956;
   --stele-on-dark: #ffffff;
-  --stele-on-dark-muted: #c6d1e2;
+  --stele-on-dark-muted: #cbd5e4;
   --stele-line-dark: rgb(255 255 255 / 0.15);
   --stele-line-dark-soft: rgb(255 255 255 / 0.07);
   /* WebGL palette, read by sculpture-engine.ts at mount. */
-  --stele-board: #0b2144;
-  --stele-board-selected: #204478;
+  --stele-board: #091D40;
+  --stele-board-selected: #1e4078;
   --color-sculpture-paper: #ffffff;
+  --font-ui: 'Inter', 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --type-display: clamp(2.65rem, 0.9rem + 6.2vw, 8rem);
   --type-section: clamp(2.2rem, 1.25rem + 3.3vw, 4.6rem);
@@ -54,7 +60,7 @@
 }
 
 body {
-  background: var(--stele-white);
+  background: var(--corridor-bg);
   color: var(--stele-text);
   font-size: 16px;
   line-height: 1.6;
@@ -106,7 +112,7 @@ h3 {
   letter-spacing: 0.16em;
   line-height: 1.6;
   text-transform: uppercase;
-  color: var(--stele-muted);
+  color: var(--corridor-brass-text);
 }
 .accent-rule {
   gap: 14px;
@@ -228,10 +234,10 @@ h3 {
   width: 44px;
   height: 44px;
   border-radius: 50%;
+  clip-path: circle(49% at 50% 50%);
+  background: transparent;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1px solid rgb(11 33 68 / 0.14);
-  box-shadow: 0 2px 6px rgb(11 33 68 / 0.08);
 }
 .brand,
 .brand span {
@@ -579,9 +585,170 @@ h3 {
   margin-bottom: 28px;
 }
 .public-home .hero .eyebrow,
-.public-home .hero .accent-rule {
-  color: var(--stele-sky);
+.public-home .hero .accent-rule,
+.page-intro .eyebrow,
+.repository-band .eyebrow,
+.contribute .eyebrow,
+.site-footer .eyebrow,
+.submission-aside .eyebrow,
+.motion-welcome .eyebrow {
+  color: var(--corridor-brass-accent);
 }
+.team-card .profile-art {
+  background: #ffffff;
+  border-bottom: 1px solid var(--stele-rule);
+}
+.team-card .profile-art img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: top center;
+  background: #ffffff;
+}
+.team-card.is-core .profile-art img {
+  border-radius: 0;
+}
+.team-card-copy p + p {
+  margin-top: 0.75rem;
+}
+.reading-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  background: transparent;
+  pointer-events: none;
+}
+.reading-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--corridor-navy), var(--corridor-brass-accent));
+  will-change: transform;
+}
+.intro-logo {
+  width: clamp(76px, 12vw, 118px);
+  height: clamp(76px, 12vw, 118px);
+  margin: 0 auto 14px;
+  display: block;
+  border-radius: 50%;
+  clip-path: circle(49% at 50% 50%);
+  background: transparent;
+  object-fit: cover;
+  animation: corridor-portal-in 850ms var(--stele-ease) both;
+}
+.intro-doorway {
+  perspective: 1100px;
+}
+.intro-edition {
+  transform-style: preserve-3d;
+  animation: corridor-door-reveal 950ms var(--stele-ease) both;
+}
+@keyframes corridor-portal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86) translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+@keyframes corridor-door-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, -60px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+html[data-motion-effective='reduced'] .intro-logo,
+html[data-motion-effective='reduced'] .intro-edition,
+html[data-motion-effective='reduced'] .reading-progress-bar {
+  animation: none;
+}
+.corridor-prose {
+  display: grid;
+  gap: 1.15rem;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.04rem, 0.98rem + 0.25vw, 1.18rem);
+  line-height: 1.78;
+  max-width: 72ch;
+}
+.corridor-page-section {
+  padding-block: clamp(2.5rem, 4vw, 4.5rem);
+  border-bottom: 1px solid var(--stele-rule);
+}
+.corridor-page-section:last-child {
+  border-bottom: 0;
+}
+.corridor-page-section h2 {
+  font-size: clamp(1.9rem, 1.3rem + 1.8vw, 2.85rem);
+  margin: 0.45rem 0 1.25rem;
+  color: var(--corridor-navy);
+}
+.corridor-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .corridor-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.replay-intro-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--corridor-brass-accent);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.replay-intro-btn:hover {
+  color: #ffffff;
+}
+.admin-seo-grid {
+  display: grid;
+  gap: 12px;
+}
+.admin-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+.admin-media-card {
+  border: 1px solid var(--stele-rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.admin-media-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 12px;
+  background: var(--corridor-bg);
+}
+.admin-media-card figcaption {
+  padding: 10px 12px;
+  font-size: 12px;
+  border-top: 1px solid var(--stele-rule);
+  overflow-wrap: anywhere;
+}
+
 .public-home .hero h1 {
   font-size: var(--type-display);
   line-height: 0.94;
@@ -1365,10 +1532,10 @@ h3 {
 .about-home-logo,
 .about-mandate-logo {
   border-radius: 50%;
+  clip-path: circle(49% at 50% 50%);
+  background: transparent;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1px solid rgb(11 33 68 / 0.16);
-  box-shadow: 0 8px 24px -12px rgb(11 33 68 / 0.25);
 }
 .about-home-header h3 {
   font-size: clamp(24px, 1.2rem + 1.1vw, 34px);
@@ -1544,8 +1711,9 @@ h3 {
   width: 52px;
   height: 52px;
   border-radius: 50%;
+  clip-path: circle(49% at 50% 50%);
+  background: transparent;
   object-fit: cover;
-  border: 1px solid rgb(255 255 255 / 0.22);
 }
 .footer-brand-name {
   display: block;

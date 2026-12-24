@@ -189,7 +189,7 @@ describe('explicit local admin/public boundary', () => {
       'Sample editor Z',
     );
     await env.admin.deleteRecord('team', member.id);
-    expect(await env.publicProvider.listTeam()).toHaveLength(3);
+    expect(await env.publicProvider.listTeam()).toHaveLength(4);
   });
   it('saves existing homepage sections/copy and featured order without inventing a page builder', async () => {
     const { env } = setup();

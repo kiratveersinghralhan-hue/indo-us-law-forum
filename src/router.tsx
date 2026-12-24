@@ -12,9 +12,19 @@ import { StaffGate, StaffLogin } from './backend/auth-ui';
 const CatalogPage = lazy(() =>
   import('./backend/admin-tools').then((m) => ({ default: m.CatalogPage })),
 );
+const AdminMediaPage = lazy(() =>
+  import('./admin/cms-pages').then((m) => ({ default: m.AdminMediaPage })),
+);
+const AdminCmsPagesPage = lazy(() =>
+  import('./admin/cms-pages').then((m) => ({ default: m.AdminCmsPagesPage })),
+);
+const AdminStaffPage = lazy(() =>
+  import('./admin/cms-pages').then((m) => ({ default: m.AdminStaffPage })),
+);
+const AdminAuditLogsPage = lazy(() =>
+  import('./admin/cms-pages').then((m) => ({ default: m.AdminAuditLogsPage })),
+);
 
-// Admin UI loads only on admin routes. Public layouts and the 3D bundle retain
-// independent loading, and the write provider remains separate from readers.
 const AdminLayout = lazy(() =>
   import('./admin/pages').then((module) => ({ default: module.AdminLayout })),
 );
@@ -42,7 +52,6 @@ const AdminSettingsPage = lazy(() =>
   })),
 );
 
-// All routing and deployment mode decisions live here. Local history mode only.
 const routing: { mode: 'history' | 'hash'; basename: string } = {
   mode: 'history',
   basename: '/',
@@ -70,11 +79,13 @@ const routes = [
       { path: 'settings', element: <AdminSettingsPage /> },
       { path: 'categories', element: <CatalogPage kind="categories" /> },
       { path: 'authors', element: <CatalogPage kind="authors" /> },
+      { path: 'media', element: <AdminMediaPage /> },
+      { path: 'pages', element: <AdminCmsPagesPage /> },
+      { path: 'staff', element: <AdminStaffPage /> },
+      { path: 'audit-logs', element: <AdminAuditLogsPage /> },
     ],
   },
 ];
-// Data-router navigation enables React Router's maintained unsaved-change
-// blocker. It does not provide authentication or authorization.
 const router = (
   routing.mode === 'hash' ? createHashRouter : createBrowserRouter
 )(

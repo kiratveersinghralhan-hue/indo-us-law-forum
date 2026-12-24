@@ -25,6 +25,6 @@ export const defaultSiteSettings: PublicSiteSettings = {
     lines: [...siteCopy.hero.lines] as [string, string, string],
   },
   sections: homepageSections.map((item) => ({ ...item })),
-  contact: { email: '', address: '' },
+  contact: { email: 'contact@thecorridor.co.in', address: '' },
   socialLinks: [],
 };

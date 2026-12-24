@@ -67,6 +67,7 @@ export function createPublicationServer(options: {
         path.startsWith('/assets/') ||
         path.startsWith('/artwork/') ||
         path.startsWith('/brand/') ||
+        path.startsWith('/team/') ||
         path.startsWith('/fonts/') ||
         path === '/favicon.svg'
       ) {
@@ -155,10 +156,15 @@ export function createPublicationServer(options: {
         path !== '/submit'
           ? 'index, follow'
           : 'noindex, nofollow';
-      const metadata = `<title>${escapeHTML(result.title)}</title><meta name="description" content="${escapeHTML(result.description)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${escapeHTML(canonical)}"><meta property="og:title" content="${escapeHTML(result.title)}"><meta property="og:description" content="${escapeHTML(result.description)}"><meta property="og:url" content="${escapeHTML(canonical)}"><meta property="og:type" content="${path.startsWith('/articles/') ? 'article' : 'website'}"><meta name="twitter:card" content="${result.imagePath ? 'summary_large_image' : 'summary'}">${result.imagePath ? `<meta property="og:image" content="${escapeHTML(new URL(result.imagePath, origin).href)}">` : ''}`;
+      const ogImage = result.imagePath ?? '/brand/the-corridor-logo-white-bg-1024.png';
+      const jsonLd = result.jsonLd
+        ? `<script nonce="${nonce}" type="application/ld+json">${serializeSeed(result.jsonLd)}</script>`
+        : '';
+      const metadata = `<title>${escapeHTML(result.title)}</title><meta name="description" content="${escapeHTML(result.description)}"><meta name="robots" content="${robots}"><link rel="canonical" href="${escapeHTML(canonical)}"><meta property="og:title" content="${escapeHTML(result.title)}"><meta property="og:description" content="${escapeHTML(result.description)}"><meta property="og:url" content="${escapeHTML(canonical)}"><meta property="og:type" content="${path.startsWith('/articles/') ? 'article' : 'website'}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="${escapeHTML(new URL(ogImage, origin).href)}">${jsonLd}`;
       const html = shell
         .replace(/<title>[\s\S]*?<\/title>/, '')
         .replace(/<meta name="(?:description|robots)"[^>]*>/g, '')
+        .replace(/<meta property="og:(?:title|description|image)"[^>]*>/g, '')
         .replace('</head>', metadata + '</head>')
         .replace(
           '<div id="root"></div>',

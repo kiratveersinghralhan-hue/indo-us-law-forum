@@ -244,27 +244,47 @@ export const sampleCases: ResearchCase[] = [
 
 export const sampleTeam: TeamProfile[] = [
   {
-    id: 'a',
+    id: 'dilraj-dhillon',
     artwork: 'avatar',
-    label: 'Sample profile A',
-    role: 'Founding Editor · India-US Cross Border Law',
+    label: 'Dilraj Dhillon',
+    role: 'Founder & General Editor',
+    coverUrl: '/team/dilraj-dhillon.webp',
+    coverAlt: 'Portrait of Dilraj Dhillon, Founder & General Editor',
+    fictional: false,
     description:
-      'Reserved for founding editor portrait and biographical writeup (academic affiliation, cross-border focus, and editorial mandate).',
+      'Dilraj Dhillon is a fourth-year BCom LLB (Hons.) student at Jindal Global Law School and the founder of The Corridor. He identified a clear gap in legal scholarship: India and the United States are more closely bound than ever, yet little writing studies the law between them from both sides. He came up with the idea for The Corridor to fill that gap, and leads it as its General Editor.\n\nDilraj has interned under Hon’ble Mr. Justice A.G. Masih at the Supreme Court of India and is presently interning at Luthra & Luthra Law Offices India. He is also working on a white paper to be presented at India International Disputes Week 2027, and has undertaken study abroad coursework at the University of Cambridge. He is passionate about mentoring law school students, and built The Corridor to give them a place to research and write across two legal systems.',
   },
   {
-    id: 'b',
+    id: 'saheyba-rai',
     artwork: 'avatar',
-    label: 'Sample profile B',
-    role: 'Managing Editor · Disputes & Arbitration',
+    label: 'Saheyba Rai',
+    role: 'Co-Head, Editorial',
+    coverUrl: '/team/saheyba-rai.webp',
+    coverAlt: 'Portrait of Saheyba Rai, Co-Head, Editorial',
+    fictional: false,
     description:
-      'Reserved for managing editor portrait and biographical writeup (international arbitration, enforcement, and bilateral litigation research).',
+      'Saheyba Rai is a fourth-year BCom LLB (Hons.) student at O.P. Jindal Global University working across data protection, cross-border arbitration and company law. She has worked on matters before the Dubai International Arbitration Centre and the NCLT, published on India’s data protection framework, and is co-authoring a paper on Section 169 of the Companies Act, 2013. She placed second at the Hindustan Times Centennial Debate.',
   },
   {
-    id: 'c',
+    id: 'arnab-chakraborty',
     artwork: 'avatar',
-    label: 'Sample profile C',
-    role: 'Senior Research Fellow · Corporate & Transactions',
+    label: 'Arnab Chakraborty',
+    role: 'Co-Head, Editorial',
+    coverUrl: '/team/arnab-chakraborty.webp',
+    coverAlt: 'Portrait of Arnab Chakraborty, Co-Head, Editorial',
+    fictional: false,
     description:
-      'Reserved for senior research fellow portrait and biographical writeup (cross-border M&A, securities regulation, and technology governance).',
+      'Arnab Chakraborty is a third-year law student at Jindal Global Law School, affiliated with the Cyril Shroff Centre for AI, Law and Regulation and the Centre for Complexity Economics, Applied Spirituality and Public Policy. His research spans technology law, intellectual property and commercial dispute resolution, with a focus on digital lending, financial regulation and the governance of emerging technologies.',
+  },
+  {
+    id: 'shaona-kundu',
+    artwork: 'avatar',
+    label: 'Shaona Kundu',
+    role: 'Head of Research',
+    coverUrl: '/team/shaona-kundu.webp',
+    coverAlt: 'Portrait of Shaona Kundu, Head of Research',
+    fictional: false,
+    description:
+      'Shaona Kundu is a third-year B.A. LL.B. (Hons.) student at Jindal Global Law School focused on commercial law, arbitration and international legal research. She has interned with corporate firms, at the High Court and with in-house counsel on corporate governance, insolvency, SARFAESI and arbitration matters, and assisted Prof. Puthucherril with a Springer chapter on globalisation and the human right to water.',
   },
 ];

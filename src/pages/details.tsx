@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useContentProvider } from '../data/provider-context';
 import { useResource } from '../hooks/use-resource';
@@ -17,6 +17,32 @@ import {
   SampleNotice,
   TextLink,
 } from '../components/ui';
+
+function ReadingProgressBar() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+  return (
+    <div className="reading-progress-track" aria-hidden="true">
+      <div
+        className="reading-progress-bar"
+        style={{ transform: `scaleX(${progress})` }}
+      />
+    </div>
+  );
+}
 
 export function ArticleDetailPage() {
   const { slug = '' } = useParams();
@@ -60,6 +86,7 @@ export function ArticleDetailPage() {
     .slice(0, 2);
   return (
     <PageShell>
+      <ReadingProgressBar />
       <div className="container breadcrumb">
         <TextLink to={paths.articles}>All articles</TextLink>
       </div>
@@ -154,6 +181,7 @@ export function CaseDetailPage() {
   const item = state.data;
   return (
     <PageShell>
+      <ReadingProgressBar />
       <div className="container breadcrumb">
         <TextLink to={paths.cases}>All cases</TextLink>
       </div>

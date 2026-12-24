@@ -235,6 +235,8 @@ function Footer() {
                 </Link>
               ))}
               <Link to={paths.submit}>Submit an article</Link>
+              <Link to={paths.privacy}>Privacy Policy</Link>
+              <Link to={paths.terms}>Terms of Use</Link>
               <Link to={paths.admin}>
                 {live ? 'Staff administration' : 'Admin prototype'}
               </Link>
@@ -273,14 +275,31 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <span>{brand.name}</span>
-          <button
-            id="experience-settings"
-            type="button"
-            className="experience-settings"
-            onClick={openWelcome}
-          >
-            Experience settings
-          </button>
+          <div className="footer-actions">
+            <button
+              id="experience-settings"
+              type="button"
+              className="experience-settings"
+              onClick={openWelcome}
+            >
+              Experience settings
+            </button>
+            <button
+              type="button"
+              className="replay-intro-btn"
+              onClick={() => {
+                try {
+                  sessionStorage.removeItem('editorial-intro-seen');
+                  localStorage.removeItem('editorial-intro-dismissed');
+                } catch {
+                  /* Storage optional. */
+                }
+                window.location.assign(paths.home);
+              }}
+            >
+              Replay intro
+            </button>
+          </div>
           <span>
             {live
               ? 'Local preview'
