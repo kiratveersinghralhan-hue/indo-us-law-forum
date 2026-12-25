@@ -86,6 +86,10 @@ export async function renderPublic(
   } else if (path === '/team') {
     seed.team = (await provider.listTeam()).map(image);
     title = 'Core Team';
+  } else if (path === '/submission-guidelines') {
+    title = 'Submission Guidelines';
+  } else if (path === '/join-our-team') {
+    title = 'Join Our Team';
   } else if (path === '/contact') {
     title = 'Contact';
   } else if (path === '/privacy') {
@@ -211,6 +215,8 @@ export async function sitemap(environment: WebsiteEnvironment, origin: string) {
     '/articles',
     '/cases',
     '/team',
+    '/submission-guidelines',
+    '/join-our-team',
     '/contact',
   ].map((path) => ({ path }));
   const client = environment.backend?.client;

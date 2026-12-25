@@ -3,28 +3,28 @@ import type { Category } from '../data/types';
 // Stable public slugs. Database UUIDs and existing record relationships stay intact.
 export const researchCategories: Category[] = [
   {
-    id: 'cross-border-insolvency-and-restructuring',
-    label: 'Cross Border Insolvency and Restructuring',
+    id: 'international-arbitration',
+    label: 'International Arbitration',
     description:
-      'Research on insolvency and restructuring across India–US borders.',
+      'Commercial and investment disputes, and enforcing awards across both systems.',
   },
   {
-    id: 'ma-and-foreign-investment-regulation',
-    label: 'M&A and Foreign Investment Regulation',
+    id: 'cross-border-insolvency',
+    label: 'Cross-Border Insolvency',
     description:
-      'Research on cross-border transactions and foreign investment regulation.',
+      'Restructurings and insolvencies that bring Indian and US creditors together.',
   },
   {
-    id: 'cross-border-dispute-resolution-and-enforcement',
-    label: 'Cross Border Dispute Resolution and Enforcement',
+    id: 'foreign-investment-and-regulation',
+    label: 'Foreign Investment & Regulation',
     description:
-      'Research on resolving cross-border disputes and enforcing outcomes.',
+      'Investment flows, securities and compliance between the two markets.',
   },
   {
-    id: 'regulatory-exposure-and-enforcement',
-    label: 'Regulatory Exposure and Enforcement',
+    id: 'cross-border-transactions',
+    label: 'Cross-Border Transactions',
     description:
-      'Research on regulatory exposure and enforcement in an India–US context.',
+      'M&A, joint ventures, financing and commercial deals spanning both countries.',
   },
 ];
 
@@ -35,7 +35,9 @@ export function identifyCategory<T extends Category>(
     category.id,
   )
     ? undefined
-    : researchCategories.find((c) => c.label === category.label);
+    : researchCategories.find(
+        (c) => c.label === category.label || c.id === category.id,
+      );
   return { ...category, slug: confirmed?.id, mappingPending: !confirmed };
 }
 export function categoryDisplay(category?: Category): string {

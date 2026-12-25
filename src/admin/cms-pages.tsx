@@ -43,7 +43,14 @@ export function AdminMediaPage() {
 }
 
 type EditablePage = {
-  slug: 'about' | 'vision' | 'contact' | 'privacy' | 'terms';
+  slug:
+    | 'about'
+    | 'vision'
+    | 'contact'
+    | 'submission-guidelines'
+    | 'join-our-team'
+    | 'privacy'
+    | 'terms';
   title: string;
   body: string;
   metaTitle: string;
@@ -75,6 +82,22 @@ const initialPages: EditablePage[] = [
     metaTitle: 'Contact · The Corridor',
     metaDescription: `Contact The Corridor at ${brand.contactEmail}.`,
     status: 'published',
+  },
+  {
+    slug: 'submission-guidelines',
+    title: 'Submission Guidelines',
+    body: siteCopy.submissionGuidelines.introduction,
+    metaTitle: 'Submission Guidelines · The Corridor',
+    metaDescription: siteCopy.submissionGuidelines.introduction,
+    status: 'draft',
+  },
+  {
+    slug: 'join-our-team',
+    title: 'Join Our Team',
+    body: siteCopy.joinOurTeam.introduction,
+    metaTitle: 'Join Our Team · The Corridor',
+    metaDescription: siteCopy.joinOurTeam.introduction,
+    status: 'draft',
   },
   {
     slug: 'privacy',

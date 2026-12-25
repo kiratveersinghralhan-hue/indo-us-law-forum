@@ -219,11 +219,7 @@ function Footer() {
               </div>
             </div>
             <p className="eyebrow">{siteCopy.footer.eyebrow}</p>
-            <p className="footer-statement">
-              {siteCopy.footer.lineOne}
-              <br />
-              <em>{siteCopy.footer.lineTwo}</em>
-            </p>
+            <p className="footer-statement">{siteCopy.footer.lineOne}</p>
             <p className="footer-description">{siteCopy.footer.description}</p>
           </div>
           <div>

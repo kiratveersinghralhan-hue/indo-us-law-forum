@@ -53,7 +53,7 @@ it('pages a published-only sitemap beyond the Data API row limit without signing
     'http://127.0.0.1:5199',
   );
   expect(xml).toContain('/articles/index-test-1000');
-  expect(xml.match(/<url>/g)).toHaveLength(1007);
+  expect(xml.match(/<url>/g)).toHaveLength(1009);
   expect(starts).toEqual([0, 1000, 0]);
 });
 afterEach(async () => {

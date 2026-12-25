@@ -729,6 +729,110 @@ html[data-motion-effective='reduced'] .reading-progress-bar {
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 16px;
 }
+.corridor-prose p,
+.reading-content p,
+.about-mandate-copy p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+.team-board-header--large h2 {
+  font-size: clamp(2.2rem, 1.5rem + 2vw, 3.4rem);
+  letter-spacing: -0.03em;
+  color: var(--corridor-navy);
+}
+.team-groups-section {
+  border-top: 1px solid var(--stele-rule);
+  margin-top: 1.5rem;
+}
+.team-group-switches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+.team-group-card {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  padding: clamp(20px, 2.6vw, 30px);
+  background: #ffffff;
+  border: 1px solid var(--stele-rule);
+  border-top: 2px solid var(--corridor-navy);
+  cursor: pointer;
+  color: var(--corridor-navy);
+  transition:
+    background-color var(--dur-quick) var(--stele-ease),
+    border-color var(--dur-quick) var(--stele-ease),
+    color var(--dur-quick) var(--stele-ease);
+}
+.team-group-card strong {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.8rem);
+  font-weight: 600;
+  color: inherit;
+}
+.team-group-cta {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--corridor-brass-text);
+  margin-top: 6px;
+}
+.team-group-card:hover,
+.team-group-card.is-active {
+  background: var(--corridor-navy);
+  border-color: var(--corridor-navy);
+  color: #ffffff;
+}
+.team-group-card:hover .eyebrow,
+.team-group-card.is-active .eyebrow,
+.team-group-card:hover .team-group-cta,
+.team-group-card.is-active .team-group-cta {
+  color: var(--corridor-brass-accent);
+}
+.team-group-panel {
+  margin-top: 20px;
+}
+.admin-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 14px;
+}
+.admin-analytics-grid > div {
+  border: 1px solid var(--stele-rule);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: var(--corridor-bg);
+}
+.admin-analytics-grid dt {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--corridor-brass-text);
+}
+.admin-analytics-grid dd {
+  font-family: var(--font-editorial);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--corridor-navy);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .team-group-switches {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.admin-dashboard-grid {
+  align-items: stretch;
+  gap: 18px;
+}
+.admin-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 .admin-media-card {
   border: 1px solid var(--stele-rule);
   border-radius: 10px;

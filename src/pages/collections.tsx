@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { useContentProvider } from '../data/provider-context';
 import { useResource } from '../hooks/use-resource';
 import { siteCopy } from '../config/site-copy';
-import { categoryDisplay } from '../config/research-categories';
+import { categoryDisplay, researchCategories } from '../config/research-categories';
 import { ArticleCard, CaseRow } from '../components/content';
 import { useDemoEnvironment } from '../admin/context';
 import {
@@ -84,18 +84,38 @@ export function ArticlesPage() {
               onChange={(event) => update('category', event.target.value)}
             >
               <option value="">All categories</option>
-              {category &&
-                categories.state.status === 'ready' &&
-                !categories.state.data.some(
-                  (item) =>
-                    (item.slug ?? item.id) === category || item.id === category,
-                ) && <option value={category}>Unknown category</option>}
-              {categories.state.status === 'ready' &&
-                categories.state.data.map((item) => (
-                  <option key={item.id} value={item.slug ?? item.id}>
-                    {categoryDisplay(item)}
-                  </option>
-                ))}
+              {(() => {
+                const loaded =
+                  categories.state.status === 'ready'
+                    ? categories.state.data
+                    : [];
+                const merged = [
+                  ...researchCategories,
+                  ...loaded.filter(
+                    (item) =>
+                      !researchCategories.some(
+                        (rc) =>
+                          rc.id === (item.slug ?? item.id) ||
+                          rc.label === item.label,
+                      ),
+                  ),
+                ];
+                return (
+                  <>
+                    {category &&
+                      !merged.some(
+                        (item) =>
+                          (item.slug ?? item.id) === category ||
+                          item.id === category,
+                      ) && <option value={category}>Unknown category</option>}
+                    {merged.map((item) => (
+                      <option key={item.id} value={item.slug ?? item.id}>
+                        {categoryDisplay(item)}
+                      </option>
+                    ))}
+                  </>
+                );
+              })()}
             </Select>
           </Field>
         </div>

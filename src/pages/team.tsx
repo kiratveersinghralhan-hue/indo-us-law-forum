@@ -1,5 +1,5 @@
 import { useDemoEnvironment } from '../admin/context';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useContentProvider } from '../data/provider-context';
 import { useResource } from '../hooks/use-resource';
@@ -11,17 +11,22 @@ import { siteCopy } from '../config/site-copy';
 import {
   PageIntro,
   PageShell,
-  SampleNotice,
-  TextLink,
 } from '../components/ui';
+
+type GroupKey = 'editorial' | 'research' | null;
 
 export function TeamPage() {
   const env = useDemoEnvironment();
   const provider = useContentProvider();
   const load = useCallback(() => provider.listTeam(), [provider]);
   const { state } = useResource(load, 'team');
+  const [openGroup, setOpenGroup] = useState<GroupKey>(null);
+
   const members =
     state.status === 'ready' && state.data.length > 0 ? state.data : sampleTeam;
+
+  const toggleGroup = (key: 'editorial' | 'research') =>
+    setOpenGroup((current) => (current === key ? null : key));
 
   return (
     <PageShell>
@@ -33,50 +38,10 @@ export function TeamPage() {
         <p>{siteCopy.team.introduction}</p>
       </PageIntro>
       <div className="container bottom-space">
-        <SampleNotice>{siteCopy.team.note}</SampleNotice>
-
-        <section
-          className="about-mandate-band"
-          aria-labelledby="about-mandate-heading"
-          data-reveal
-        >
-          <div className="about-mandate-grid">
-            <div className="about-mandate-identity">
-              <img
-                src={brand.logoWebp}
-                alt={`${brand.name} — ${brand.descriptor}`}
-                className="about-mandate-logo"
-                width={88}
-                height={88}
-              />
-              <div>
-                <p className="eyebrow">{siteCopy.about.eyebrow}</p>
-                <h2 id="about-mandate-heading">
-                  {siteCopy.about.title}
-                  <br />
-                  <em>{siteCopy.about.italic}</em>
-                </h2>
-              </div>
-            </div>
-            <div className="about-mandate-copy">
-              <p className="about-mandate-lead">{siteCopy.about.lead}</p>
-              <p>{siteCopy.about.body}</p>
-              <div style={{ marginTop: '1rem' }}>
-                <TextLink to={paths.about}>Read About Us & Our Vision</TextLink>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <div className="team-board-header" data-reveal>
+        <div className="team-board-header team-board-header--large" data-reveal>
           <div>
-            <p className="eyebrow">Core Team</p>
-            <h2>Founding editors & research leads</h2>
+            <h2 id="core-team-heading">Core Team</h2>
           </div>
-          <p>
-            Listed in order: Dilraj Dhillon, Saheyba Rai, Arnab Chakraborty, and
-            Shaona Kundu.
-          </p>
         </div>
 
         <div className="team-grid" data-reveal>
@@ -103,6 +68,75 @@ export function TeamPage() {
               and remain unpublished until confirmed.
             </p>
           </div>
+        </section>
+
+        <section
+          className="corridor-page-section team-groups-section"
+          aria-label="Additional teams"
+          data-reveal
+        >
+          <div className="team-group-switches">
+            <button
+              type="button"
+              className={`team-group-card ${openGroup === 'editorial' ? 'is-active' : ''}`}
+              aria-expanded={openGroup === 'editorial'}
+              aria-controls="editorial-team-panel"
+              onClick={() => toggleGroup('editorial')}
+            >
+              <span className="eyebrow">Editorial Wing</span>
+              <strong>Meet the Editorial Team</strong>
+              <span className="team-group-cta">
+                {openGroup === 'editorial' ? 'Hide section −' : 'View team →'}
+              </span>
+            </button>
+            <button
+              type="button"
+              className={`team-group-card ${openGroup === 'research' ? 'is-active' : ''}`}
+              aria-expanded={openGroup === 'research'}
+              aria-controls="research-team-panel"
+              onClick={() => toggleGroup('research')}
+            >
+              <span className="eyebrow">Research Wing</span>
+              <strong>Meet the Research Team</strong>
+              <span className="team-group-cta">
+                {openGroup === 'research' ? 'Hide section −' : 'View team →'}
+              </span>
+            </button>
+          </div>
+
+          {openGroup === 'editorial' && (
+            <div
+              id="editorial-team-panel"
+              className="state-panel team-group-panel"
+              role="region"
+              aria-label="Editorial Team"
+            >
+              <span className="sample-tag">Admin-editable · Pending members</span>
+              <h3>Editorial Team</h3>
+              <p>
+                Additional Editorial Team members will appear here once added
+                and published in{' '}
+                {env.backend ? 'the staff administration workspace (/admin/team)' : '/admin/team'}.
+              </p>
+            </div>
+          )}
+
+          {openGroup === 'research' && (
+            <div
+              id="research-team-panel"
+              className="state-panel team-group-panel"
+              role="region"
+              aria-label="Research Team"
+            >
+              <span className="sample-tag">Admin-editable · Pending members</span>
+              <h3>Research Team</h3>
+              <p>
+                Additional Research Team members will appear here once added and
+                published in{' '}
+                {env.backend ? 'the staff administration workspace (/admin/team)' : '/admin/team'}.
+              </p>
+            </div>
+          )}
         </section>
       </div>
     </PageShell>

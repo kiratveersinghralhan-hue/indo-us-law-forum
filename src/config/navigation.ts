@@ -4,6 +4,8 @@ export const paths = {
   team: '/team',
   articles: '/articles',
   cases: '/cases',
+  submissionGuidelines: '/submission-guidelines',
+  joinOurTeam: '/join-our-team',
   contact: '/contact',
   privacy: '/privacy',
   terms: '/terms',
@@ -18,6 +20,8 @@ export const navigation = [
   { label: 'Team', to: paths.team },
   { label: 'Articles', to: paths.articles },
   { label: 'Cases', to: paths.cases },
+  { label: 'Submission Guidelines', to: paths.submissionGuidelines },
+  { label: 'Join Our Team', to: paths.joinOurTeam },
   { label: 'Contact', to: paths.contact },
 ] as const;
 

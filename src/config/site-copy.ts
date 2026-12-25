@@ -14,17 +14,17 @@ export const siteCopy = {
   },
   hero: {
     eyebrow: 'India–US · Disputes · Transactions',
-    lines: ['Research across', 'borders.', 'Ideas in dialogue.'],
+    lines: ['Research across', 'borders.', ''],
     introduction:
       'An independent, student-led research platform dedicated to the legal relationship between India and the United States. We study cross-border disputes and transactions from both sides.',
     caption: 'The Corridor / India-US Cross Border Law',
   },
   focus: {
-    eyebrow: '01 / Fields of inquiry',
+    eyebrow: '01 / Fields of Inquiry',
     title: 'Cross-border questions.',
     italic: 'Four research areas.',
     description:
-      'Our research spans four areas of India–US cross-border disputes and transactions.',
+      'Our research spans four core areas of India–US cross-border disputes and transactions.',
   },
   featured: {
     eyebrow: '02 / Selected research',
@@ -131,10 +131,26 @@ export const siteCopy = {
       'Identify the sources a full article would need.',
     ],
   },
+  submissionGuidelines: {
+    eyebrow: 'Contribute · Submission Guidelines',
+    title: 'Submission Guidelines',
+    introduction:
+      'Formatting, citation, word-count, and editorial review guidelines for The Corridor. This page is structured and ready for client-approved copy.',
+    statusNote:
+      'Public submission intake remains safely paused until final submission guidelines are supplied and approved.',
+  },
+  joinOurTeam: {
+    eyebrow: 'Careers & Fellowships · Join Our Team',
+    title: 'Join Our Team',
+    introduction:
+      'Opportunities to join The Corridor as a researcher, editor, or contributor across India–US cross-border disputes and transactions.',
+    statusNote:
+      'Recruitment roles, application timelines, and selection criteria are ready for client-approved copy.',
+  },
   footer: {
     eyebrow: 'The Corridor · India-US Cross Border Law',
-    lineOne: 'Space for research.',
-    lineTwo: 'Room for perspective.',
+    lineOne: 'Research across borders.',
+    lineTwo: '',
     description:
       'The Corridor is an independent, student-led research platform dedicated to the legal relationship between India and the United States. Contact: contact@thecorridor.co.in.',
   },

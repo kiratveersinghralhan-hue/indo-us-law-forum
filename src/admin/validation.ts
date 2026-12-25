@@ -236,8 +236,8 @@ export function validateSettings(
   text(settings.hero.eyebrow, 'hero', 'Hero eyebrow', true, 100);
   if (!Array.isArray(settings.hero.lines) || settings.hero.lines.length !== 3)
     fail('hero', 'Keep the existing three-line headline.');
-  settings.hero.lines.forEach((line) =>
-    text(line, 'hero', 'Headline line', true, 100),
+  settings.hero.lines.forEach((line, index) =>
+    text(line, 'hero', 'Headline line', index < 2, 100),
   );
   text(settings.hero.introduction, 'hero', 'Hero introduction', true, 600);
   text(settings.contact.email, 'contact', 'Sample contact email', false, 160);

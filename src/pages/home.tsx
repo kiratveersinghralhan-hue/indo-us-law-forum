@@ -4,12 +4,10 @@ import { useContentProvider } from '../data/provider-context';
 import { useResource } from '../hooks/use-resource';
 import { paths } from '../config/navigation';
 import {
-  ArticleCard,
   CaseRow,
   EditorialArtwork,
   TeamCard,
 } from '../components/content';
-import { ResearchCarousel } from '../components/research-carousel';
 import {
   Arrow,
   ButtonLink,
@@ -53,6 +51,20 @@ export function HomePage() {
   useEffect(() => {
     setPageMetadata('India-US Cross Border Law');
   }, []);
+
+  const confirmedCategories =
+    state.status === 'ready'
+      ? state.data.categories
+          .filter((c) => !identifyCategory(c).mappingPending)
+          .sort(
+            (a, b) =>
+              researchCategories.findIndex((c) => c.label === a.label || c.id === a.id) -
+              researchCategories.findIndex((c) => c.label === b.label || c.id === b.id),
+          )
+      : [];
+  const focusCategories =
+    confirmedCategories.length === 4 ? confirmedCategories : researchCategories;
+
   const sections =
     state.status === 'ready'
       ? {
@@ -73,83 +85,27 @@ export function HomePage() {
                 <p>{siteCopy.focus.description}</p>
               </div>
               <div className="focus-rows" data-reveal>
-                {state.data.categories
-                  .filter((c) => !identifyCategory(c).mappingPending)
-                  .sort((a, b) =>
-                    researchCategories.findIndex((c) => c.label === a.label) -
-                    researchCategories.findIndex((c) => c.label === b.label),
-                  )
-                  .map((category, index) => (
-                    <Link
-                      to={`${paths.articles}?category=${category.slug ?? category.id}`}
-                      key={category.id}
-                      className="focus-row"
-                    >
-                      <span className="focus-number" aria-hidden="true">
-                        0{index + 1}
-                      </span>
-                      <span className="focus-rule" aria-hidden="true" />
-                      <h3>{category.label}</h3>
-                      <p>{category.description}</p>
-                      <span className="sample-tag">Research area</span>
-                      <Arrow diagonal />
-                    </Link>
-                  ))}
+                {focusCategories.map((category, index) => (
+                  <Link
+                    to={`${paths.articles}?category=${category.slug ?? category.id}`}
+                    key={category.id}
+                    className="focus-row"
+                  >
+                    <span className="focus-number" aria-hidden="true">
+                      0{index + 1}
+                    </span>
+                    <span className="focus-rule" aria-hidden="true" />
+                    <h3>{category.label}</h3>
+                    <p>{category.description}</p>
+                    <span className="sample-tag">Research area</span>
+                    <Arrow diagonal />
+                  </Link>
+                ))}
               </div>
             </section>
           ),
-          featured: (
-            <section
-              className="featured-band"
-              aria-labelledby="featured-heading"
-            >
-              <div className="container">
-                <div className="section-heading" data-reveal>
-                  <div>
-                    <p className="eyebrow">{siteCopy.featured.eyebrow}</p>
-                    <h2 id="featured-heading">{siteCopy.featured.title}</h2>
-                  </div>
-                  <p>
-                    {live
-                      ? 'Selected published research from The Corridor. Articles appear after editorial approval.'
-                      : siteCopy.featured.description}
-                  </p>
-                </div>
-                <ResearchCarousel
-                  articles={featuredArticles(state.data.articles)}
-                />
-                {!state.data.articles.some((article) => article.featured) && (
-                  <EmptyState
-                    title={state.data.articles.length ? 'Featured research is awaiting selection.' : 'Research is in preparation.'}
-                    description={state.data.articles.length
-                      ? 'Published articles are available in the reading room. Featured selections will appear here after editorial selection.'
-                      : 'Approved articles will appear here after publication.'}
-                  />
-                )}
-                <div className="supporting-heading" data-reveal>
-                  <div>
-                    <p className="eyebrow">{siteCopy.supporting.eyebrow}</p>
-                    <h3>{siteCopy.supporting.title}</h3>
-                  </div>
-                  <TextLink to={paths.articles}>
-                    {live ? 'All articles' : 'All sample articles'}
-                  </TextLink>
-                </div>
-                <div className="supporting-stories" data-reveal>
-                  {state.data.articles
-                    .filter((article) => !article.featured)
-                    .slice(0, 2)
-                    .map((article, index) => (
-                      <ArticleCard
-                        key={article.slug}
-                        article={article}
-                        index={index}
-                      />
-                    ))}
-                </div>
-              </div>
-            </section>
-          ),
+          // Removed per Dec 25 client review: entire "02 / Selected Research — Ideas worth a closer look." section.
+          featured: null,
           repository: (
             <section
               className="repository-band"
@@ -261,36 +217,20 @@ export function HomePage() {
                     {siteCopy.teamPreview.title}
                   </h2>
                 </div>
-                <p>
-                  {live
-                    ? 'Editorial team profiles appear here after approval.'
-                    : siteCopy.teamPreview.description}
-                </p>
+                <p>{siteCopy.teamPreview.description}</p>
               </div>
               <div className="team-preview-grid" data-reveal>
                 {(state.data.team.length ? state.data.team : sampleTeam)
-                  .slice(0, 3)
+                  .slice(0, 4)
                   .map((profile) => (
                     <TeamCard
                       key={profile.id}
-                      profile={
-                        state.data.team.length
-                          ? profile
-                          : { ...profile, fictional: true }
-                      }
+                      profile={profile}
                       compact
                     />
                   ))}
               </div>
-              {!state.data.team.length && (
-                <EmptyState
-                  title="Team profiles are awaiting content."
-                  description="Temporary placeholder profiles are shown above for layout review. Approved team portraits and biographies will replace them upon publication."
-                />
-              )}
-              <TextLink to={paths.team}>
-                {live ? 'Explore the team' : 'Explore the sample team'}
-              </TextLink>
+              <TextLink to={paths.team}>Meet the Core Team</TextLink>
             </section>
           ),
           contribution: (
@@ -318,6 +258,7 @@ export function HomePage() {
           ),
         }
       : null;
+
   return (
     <PageShell>
       <div
@@ -336,21 +277,17 @@ export function HomePage() {
             {motionSettings.entranceEnabled && (
               <p className="entrance-label">
                 {brand.name} <span aria-hidden="true">/</span>{' '}
-                {live ? brand.descriptor : 'Sample edition'}
+                {brand.descriptor}
               </p>
             )}
             <p className="eyebrow accent-rule">{settings.hero.eyebrow}</p>
             <h1 id="hero-heading">
               <span className="hero-line">
-                <span>{settings.hero.lines[0]}</span>
+                <span>{siteCopy.hero.lines[0]}</span>
               </span>
               <br />
               <span className="hero-line">
-                <span>{settings.hero.lines[1]}</span>
-              </span>
-              <br />
-              <span className="hero-line">
-                <em>{settings.hero.lines[2]}</em>
+                <span>{siteCopy.hero.lines[1]}</span>
               </span>
             </h1>
             <p className="hero-description">{settings.hero.introduction}</p>
@@ -360,9 +297,7 @@ export function HomePage() {
                 Submit an article
               </ButtonLink>
             </div>
-            {state.status === 'ready' && state.data.categories.some((category) =>
-              !identifyCategory(category).mappingPending,
-            ) && settings.sections.some((section) => section.id === 'focus' && section.visible) && (
+            {settings.sections.some((section) => section.id === 'focus' && section.visible) && (
               <a className="hero-research-link" href="#focus-heading">
                 Explore research areas ↓
               </a>
@@ -377,7 +312,7 @@ export function HomePage() {
           />
           <div className="hero-bottom">
             <span>
-              {brand.name} / {live ? brand.descriptor : 'Sample edition'}
+              {brand.name} / {brand.descriptor}
             </span>
             <a
               href={
@@ -407,7 +342,7 @@ export function HomePage() {
         )}
         {sections &&
           settings.sections
-            .filter((section) => section.visible)
+            .filter((section) => section.visible && sections[section.id])
             .map((section) => (
               <Fragment key={section.id}>{sections[section.id]}</Fragment>
             ))}

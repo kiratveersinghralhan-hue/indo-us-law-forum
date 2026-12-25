@@ -306,15 +306,33 @@ export function AdminDashboard() {
           </ol>
         </section>
         <section className="admin-panel">
-          <h3>Analytics</h3>
-          <p className="admin-notice">Analytics not connected</p>
-          <p>
-            Visitor statistics are the priority. Provider, privacy and retention
-            decisions are pending.
-          </p>
-          <p>
-            No traffic, visitor or engagement data is collected. Content counts
-            above are not analytics.
+          <h3>Overview analytics</h3>
+          <dl className="admin-analytics-grid">
+            <div>
+              <dt>Published ratio</dt>
+              <dd>
+                {data.articles.length
+                  ? `${Math.round((data.articles.filter((a) => a.status === 'published').length / data.articles.length) * 100)}%`
+                  : '0%'}
+              </dd>
+            </div>
+            <div>
+              <dt>Core team</dt>
+              <dd>{data.team.length}</dd>
+            </div>
+            <div>
+              <dt>Categories</dt>
+              <dd>{data.settings.categories.length}</dd>
+            </div>
+            <div>
+              <dt>Activity events</dt>
+              <dd>{data.activity.length}</dd>
+            </div>
+          </dl>
+          <p className="field-hint">
+            Read-only overview derived from existing{' '}
+            {env.backend ? 'Supabase editorial records' : 'local demo records'}.
+            No third-party visitor trackers are installed.
           </p>
         </section>
       </div>

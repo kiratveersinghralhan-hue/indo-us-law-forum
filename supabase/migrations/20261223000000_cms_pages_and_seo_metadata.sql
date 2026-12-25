@@ -3,7 +3,7 @@
 -- Does NOT drop, truncate, or modify existing articles, cases, or team rows.
 
 create table if not exists public.site_pages (
-  slug text primary key check (slug in ('about', 'vision', 'contact', 'privacy', 'terms')),
+  slug text primary key check (slug in ('about', 'vision', 'contact', 'submission-guidelines', 'join-our-team', 'privacy', 'terms')),
   title text not null,
   eyebrow text not null default '',
   body jsonb not null default '[]'::jsonb,
